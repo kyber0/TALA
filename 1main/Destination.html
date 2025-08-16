@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TALA</title>
+    <link rel="icon" type="image/png" href="/images/TALA.png">
+    <link rel="stylesheet" href="TALA.css">
+    <link rel="stylesheet" href="nav.css">
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/1c2a8b026c.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <nav>
+        <div class="logocont">
+            <a href="TALA.html"><img class="logo" src="/images/TALA_logo.png" alt="Feistco"></a>
+        </div>
+        <div class="menucont">
+            <a class="home" href="TALA.html">
+                <h4>HOME</h4>
+            </a>
+            <a class="community" href="Community.html">
+                <h4>COMMUNITY</h4>
+            </a>
+            <a class="destination" href="Destination.html">
+                <h4>DESTINATIONS</h4>
+            </a>
+            <a class="stories" href="Stories.html">
+                <h4>STORIES</h4>
+            </a>
+        </div>
+        <div class="endcont">
+            <div class="search-wrapper">
+                <span class="search-label" onclick="openSearch()"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <div class="search-box">
+                    <input type="text" placeholder="Type to search..." />
+                    <span class="close-btn" onclick="closeSearch()">×</span>
+                </div>
+            </div>
+            <a href="javascript:void(0)" class="SignIn" onclick="openLogin()">Login</a>
+        </div>
+    </nav>
+
+    <!-- Add this after your nav in TALA.html -->
+    <!-- Make popout menu items and cards clickable in the popout menu -->
+    <div class="destinations-popout" id="destinationsPopout">
+        <div class="popout-sidebar">
+            <a href="#" class="popout-menu active">TRENDING</a>
+            <a href="#" class="popout-menu">MOST VISITED</a>
+            <a href="#" class="popout-menu">REGIONS</a>
+            <a href="#" class="popout-menu">CITIES</a>
+            <a href="#" class="popout-menu view-all">VIEW ALL DESTINATIONS</a>
+        </div>
+        <div class="popout-content">
+            <div class="popout-grid">
+                <a href="/achors/banaue.html" class="popout-card">
+                    <img src="https://images.pexels.com/photos/32091983/pexels-photo-32091983/free-photo-of-banaue-rice-terraces-in-the-philippines.jpeg?auto=compress&cs=tinysrgb&w=600"
+                        alt="Banaue Rice Terraces">
+                    <div class="popout-card-title">BANAUE</div>
+                </a>
+                <a href="#" class="popout-card">
+                    <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=compress&w=600&q=80"
+                        alt="Vigan">
+                    <div class="popout-card-title">VIGAN</div>
+                </a>
+                <a href="#" class="popout-card">
+                    <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=compress&w=600&q=80"
+                        alt="Cebu">
+                    <div class="popout-card-title">CEBU</div>
+                </a>
+                <a href="#" class="popout-card">
+                    <img src="https://images.unsplash.com/photo-1465156799763-2c087c332922?auto=compress&w=600&q=80"
+                        alt="Manila">
+                    <div class="popout-card-title">MANILA</div>
+                </a>
+                <a href="#" class="popout-card">
+                    <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=compress&w=600&q=80"
+                        alt="Palawan">
+                    <div class="popout-card-title">PALAWAN</div>
+                </a>
+                <a href="#" class="popout-card">
+                    <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=compress&w=600&q=80"
+                        alt="Siargao">
+                    <div class="popout-card-title">SIARGAO</div>
+                </a>
+            </div>
+            <div class="popout-sidebox">
+                <img src="https://images.pexels.com/photos/1707828/pexels-photo-1707828.jpeg?auto=compress&cs=tinysrgb&w=600"
+                    alt="Inspiration" class="popout-sidebox-img">
+                <div class="popout-sidebox-title">Not sure where to start?</div>
+                <div class="popout-sidebox-desc">
+                    Get inspired by destinations chosen in this year's Best in Travel list.
+                </div>
+                <button class="popout-sidebox-btn">START DISCOVERING</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example HTML for a popout menu like the screenshot, including the image and content -->
+    <div class="stories-popout" id="storiesPopout">
+        <div class="stories-sidebar">
+            <a href="#" class="stories-menu active">BEST IN TRAVEL</a>
+            <a href="#" class="stories-menu">NEWSLETTER</a>
+            <a href="#" class="stories-menu">BY TOPIC</a>
+            <a href="Stories.html" class="stories-menu view-all">VIEW ALL STORIES</a>
+        </div>
+        <div class="stories-content">
+            <div class="stories-image-content">
+                <img src="https://images.pexels.com/photos/1707828/pexels-photo-1707828.jpeg?auto=compress&cs=tinysrgb&w=600"
+                    alt="Best in Travel" class="stories-img">
+                <div class="stories-info">
+                    <h1 class="stories-title">BEST IN TRAVEL</h1>
+                    <p class="stories-desc">
+                        Lonely Planet's annual Best in Travel list ranks the year's 30 hottest (and coolest)
+                        destinations, including popular favorites and under-the-radar spots chosen by our global team of
+                        expert contributors.
+                    </p>
+                    <a href="#" class="stories-link">EXPLORE BEST IN TRAVEL 2025</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="login-modal">
+        <div class="login-modal-content">
+            <span class="login-close" onclick="closeLogin()">&times;</span>
+            <h2>Login to TALA</h2>
+            <p style="font-size:.7rem; color:#333; margin-bottom:24px; text-align:center;">
+                Access your personalized gallery, save your favorite destinations, and join our travel community!
+            </p>
+            <form class="form">
+                <div class="flex-column">
+                    <label>Email </label>
+                </div>
+                <div class="inputForm">
+                    <svg height="20" viewBox="0 0 32 32" width="20" xmlns="http://www.w3.org/2000/svg">
+                        <g id="Layer_3" data-name="Layer 3">
+                            <path
+                                d="m30.853 13.87a15 15 0 0 0 -29.729 4.082 15.1 15.1 0 0 0 12.876 12.918 15.6 15.6 0 0 0 2.016.13 14.85 14.85 0 0 0 7.715-2.145 1 1 0 1 0 -1.031-1.711 13.007 13.007 0 1 1 5.458-6.529 2.149 2.149 0 0 1 -4.158-.759v-10.856a1 1 0 0 0 -2 0v1.726a8 8 0 1 0 .2 10.325 4.135 4.135 0 0 0 7.83.274 15.2 15.2 0 0 0 .823-7.455zm-14.853 8.13a6 6 0 1 1 6-6 6.006 6.006 0 0 1 -6 6z">
+                            </path>
+                        </g>
+                    </svg>
+                    <input type="text" class="input" placeholder="Enter your Email">
+                </div>
+
+                <div class="flex-column">
+                    <label>Password </label>
+                </div>
+                <div class="inputForm">
+                    <svg height="20" viewBox="-64 0 512 512" width="20" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="m336 512h-288c-26.453125 0-48-21.523438-48-48v-224c0-26.476562 21.546875-48 48-48h288c26.453125 0 48 21.523438 48 48v224c0 26.476562-21.546875 48-48 48zm-288-288c-8.8125 0-16 7.167969-16 16v224c0 8.832031 7.1875 16 16 16h288c8.8125 0 16-7.167969 16-16v-224c0-8.832031-7.1875-16-16-16zm0 0">
+                        </path>
+                        <path
+                            d="m304 224c-8.832031 0-16-7.167969-16-16v-80c0-52.929688-43.070312-96-96-96s-96 43.070312-96 96v80c0 8.832031-7.167969 16-16 16s-16-7.167969-16-16v-80c0-70.59375 57.40625-128 128-128s128 57.40625 128 128v80c0 8.832031-7.167969 16-16 16zm0 0">
+                        </path>
+                    </svg>
+                    <input type="password" class="input" placeholder="Enter your Password">
+                    <path
+                        d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z">
+                    </path>
+                    </svg>
+                </div>
+
+                <div class="flex-row">
+                    <div>
+                        <input type="checkbox">
+                        <label>Remember me </label>
+                    </div>
+                    <span class="span">Forgot password?</span>
+                </div>
+                <button class="button-submit">Sign In</button>
+                <p class="p">Don't have an account? <span class="span">Sign Up</span>
+
+                </p>
+                <p class="p line">Or With</p>
+
+                <div class="flex-row">
+                    <button class="btn google">
+                        <svg version="1.1" width="20" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512"
+                            style="enable-background:new 0 0 512 512;" xml:space="preserve">
+                            <path style="fill:#FBBB00;" d="M113.47,309.408L95.648,375.94l-65.139,1.378C11.042,341.211,0,299.9,0,256
+	c0-42.451,10.324-82.483,28.624-117.732h0.014l57.992,10.632l25.404,57.644c-5.317,15.501-8.215,32.141-8.215,49.456
+	C103.821,274.792,107.225,292.797,113.47,309.408z"></path>
+                            <path style="fill:#518EF8;" d="M507.527,208.176C510.467,223.662,512,239.655,512,256c0,18.328-1.927,36.206-5.598,53.451
+	c-12.462,58.683-45.025,109.925-90.134,146.187l-0.014-0.014l-73.044-3.727l-10.338-64.535
+	c29.932-17.554,53.324-45.025,65.646-77.911h-136.89V208.176h138.887L507.527,208.176L507.527,208.176z"></path>
+                            <path style="fill:#28B446;" d="M416.253,455.624l0.014,0.014C372.396,490.901,316.666,512,256,512
+	c-97.491,0-182.252-54.491-225.491-134.681l82.961-67.91c21.619,57.698,77.278,98.771,142.53,98.771
+	c28.047,0,54.323-7.582,76.87-20.818L416.253,455.624z"></path>
+                            <path style="fill:#F14336;" d="M419.404,58.936l-82.933,67.896c-23.335-14.586-50.919-23.012-80.471-23.012
+	c-66.729,0-123.429,42.957-143.965,102.724l-83.397-68.276h-0.014C71.23,56.123,157.06,0,256,0
+	C318.115,0,375.068,22.126,419.404,58.936z"></path>
+
+                        </svg>
+
+                        Google
+
+                    </button><button class="btn apple">
+                        <svg version="1.1" height="20" width="20" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 22.773 22.773"
+                            style="enable-background:new 0 0 22.773 22.773;" xml:space="preserve">
+                            <g>
+                                <g>
+                                    <path
+                                        d="M15.769,0c0.053,0,0.106,0,0.162,0c0.13,1.606-0.483,2.806-1.228,3.675c-0.731,0.863-1.732,1.7-3.351,1.573 c-0.108-1.583,0.506-2.694,1.25-3.561C13.292,0.879,14.557,0.16,15.769,0z">
+                                    </path>
+                                    <path
+                                        d="M20.67,16.716c0,0.016,0,0.03,0,0.045c-0.455,1.378-1.104,2.559-1.896,3.655c-0.723,0.995-1.609,2.334-3.191,2.334 c-1.367,0-2.275-0.879-3.676-0.903c-1.482-0.024-2.297,0.735-3.652,0.926c-0.155,0-0.31,0-0.462,0 c-0.995-0.144-1.798-0.932-2.383-1.642c-1.725-2.098-3.058-4.808-3.306-8.276c0-0.34,0-0.679,0-1.019 c0.105-2.482,1.311-4.5,2.914-5.478c0.846-0.52,2.009-0.963,3.304-0.765c0.555,0.086,1.122,0.276,1.619,0.464 c0.471,0.181,1.06,0.502,1.618,0.485c0.378-0.011,0.754-0.208,1.135-0.347c1.116-0.403,2.21-0.865,3.652-0.648 c1.733,0.262,2.963,1.032,3.723,2.22c-1.466,0.933-2.625,2.339-2.427,4.74C17.818,14.688,19.086,15.964,20.67,16.716z">
+                                    </path>
+                                </g>
+                            </g>
+                        </svg>
+
+                        Apple
+
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <header class="hero">
+        <img class="hero-img"
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=compress&w=1200&q=80"
+            alt="Explore Philippines">
+        <div class="hero-content">
+            <h1 class="hero-title">Explore places on Tala</h1>
+            <div class="hero-credit">Eyes On Asia / Stocksy United</div>
+        </div>
+    </header>
+    <section class="places-controls">
+        <div>
+            <label for="typeSelect">Filter by type of place</label>
+            <select id="typeSelect" class="places-select">
+                <option>All types</option>
+                <option>Continents &amp; subcontinents</option>
+                <option>Regions</option>
+                <option>Countries</option>
+                <option selected>Cities</option>
+                <option>Neighborhoods</option>
+            </select>
+        </div>
+        <div>
+            <label for="sortSelect">Sort places by</label>
+            <select id="sortSelect" class="places-sort">
+                <option selected>Most Popular</option>
+                <option>Top Rated</option>
+                <option>Newest</option>
+                <option>Alphabetical</option>
+            </select>
+        </div>
+    </section>
+    <!-- Make each .place-card a clickable anchor -->
+    <section class="places-list">
+        <a href="manila.html" class="place-card" style="text-decoration:none; color:inherit;">
+            <img class="place-img"
+                src="https://images.unsplash.com/photo-1465156799763-2c087c332922?auto=compress&w=600&q=80"
+                alt="Manila">
+            <div class="place-content">
+                <div class="place-title">Manila</div>
+                <div class="place-desc">The vibrant capital of the Philippines, known for its rich history, bustling
+                    streets, and cultural landmarks.</div>
+            </div>
+        </a>
+        <a href="cebu.html" class="place-card" style="text-decoration:none; color:inherit;">
+            <img class="place-img"
+                src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=compress&w=600&q=80"
+                alt="Cebu City">
+            <div class="place-content">
+                <div class="place-title">Cebu City</div>
+                <div class="place-desc">A historic city with beautiful beaches, lively festivals, and a gateway to the
+                    Visayas region.</div>
+            </div>
+        </a>
+        <a href="vigan.html" class="place-card" style="text-decoration:none; color:inherit;">
+            <img class="place-img"
+                src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=compress&w=600&q=80" alt="Vigan">
+            <div class="place-content">
+                <div class="place-title">Vigan</div>
+                <div class="place-desc">A UNESCO World Heritage city famous for its preserved Spanish colonial and Asian
+                    architecture.</div>
+            </div>
+        </a>
+        <a href="/achors/banaue.html" class="place-card" style="text-decoration:none; color:inherit;">
+            <img class="place-img"
+                src="https://images.pexels.com/photos/32091983/pexels-photo-32091983/free-photo-of-banaue-rice-terraces-in-the-philippines.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                alt="Banaue">
+            <div class="place-content">
+                <div class="place-title">Banaue</div>
+                <div class="place-desc">Home to the world-renowned Banaue Rice Terraces, a marvel of ancient engineering
+                    and natural beauty.</div>
+            </div>
+        </a>
+        <a href="vigan.html" class="place-card" style="text-decoration:none; color:inherit;">
+            <img class="place-img"
+                src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=compress&w=600&q=80" alt="Vigan">
+            <div class="place-content">
+                <div class="place-title">Vigan</div>
+                <div class="place-desc">A UNESCO World Heritage city famous for its preserved Spanish colonial and Asian
+                    architecture.</div>
+            </div>
+        </a>
+        <a href="banaue.html" class="place-card" style="text-decoration:none; color:inherit;">
+            <img class="place-img"
+                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=compress&w=600&q=80"
+                alt="Banaue">
+            <div class="place-content">
+                <div class="place-title">Banaue</div>
+                <div class="place-desc">Home to the world-renowned Banaue Rice Terraces, a marvel of ancient engineering
+                    and natural beauty.</div>
+            </div>
+        </a>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Social and Subscribe -->
+            <div class="footer-column">
+                <h2 style=" margin-bottom: 10px; color:#0077ff;">tala philippines</h2>
+                <p>For Explorers Everywhere</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <div class="subscribe">
+                    <input type="email" placeholder="Email address">
+                    <p style="font-size: 12px;">Subscribe to Lonely Planet newsletters and promotions. <br>
+                        Read our <a href="#" style="font-size: 12px; color: #0077ff;">Privacy Policy</a>.</p>
+                </div>
+            </div>
+
+            <!-- Top Destinations -->
+            <div class="footer-column">
+                <h4>TOP PHILIPPINE DESTINATIONS</h4>
+                <a href="#">Banaue Rice Terraces</a>
+                <a href="#">Boracay</a>
+                <a href="#">Palawan</a>
+                <a href="#">Cebu</a>
+                <a href="#">Bohol</a>
+                <a href="#">Vigan</a>
+                <a href="#">Siargao</a>
+                <a href="#">Davao</a>
+                <a href="#">Baguio</a>
+                <a href="#">Manila</a>
+                <a href="#">Sagada</a>
+                <a href="#">Camiguin</a>
+            </div>
+
+            <!-- Travel Interests -->
+            <div class="footer-column">
+                <h4>TRAVEL INTERESTS</h4>
+                <a href="#">Adventure Travel</a>
+                <a href="#">Art and Culture</a>
+                <a href="#">Beaches, Coasts and Islands</a>
+                <a href="#">Family Holidays</a>
+                <a href="#">Festivals</a>
+                <a href="#">Food and Drink</a>
+                <a href="#">Honeymoon and Romance</a>
+                <a href="#">Road Trips</a>
+                <a href="#">Sustainable Travel</a>
+                <a href="#">Travel on a Budget</a>
+            </div>
+
+            <!-- About Us -->
+            <div class="footer-column">
+                <h4>ABOUT US</h4>
+                <a href="#">About Tala Philippines</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms and Conditions</a>
+                <a href="#">Work For Us</a>
+                <a href="#">Write For Us</a>
+                <a href="#">Sitemap</a>
+                <a href="#">Consumer Health Data Privacy</a>
+                <a href="#">Cookie Settings</a>
+                <a href="#">Do Not Sell or Share My Personal Info</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Lonely Planet, a Red Ventures company. All rights reserved.</p>
+            <div class="language-selector">
+                LANGUAGE:
+                <select>
+                    <option>English</option>
+                    <option>Spanish</option>
+                    <option>French</option>
+                </select>
+            </div>
+        </div>
+    </footer>
+
+
+    <button id="backToTop" class="back-to-top" title="Back to top">&#8679;</button>
+
+    <script src="TALA.js"></script>
+</body>
+
+</html>
